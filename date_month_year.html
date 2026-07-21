@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remaining Time</title>
+</head>
+<body>
+
+    <h2>Event Countdown</h2>
+
+    <input type="date" id="date" placeholder="Enter Event Date">
+
+    <button id="btn">Remaining Time</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        let date = document.querySelector("#date");
+        let btn = document.querySelector("#btn");
+        let result = document.querySelector("#result");
+
+        btn.addEventListener("click", function () {
+
+            if (date.value == "") {
+
+                result.innerHTML = "Please Select Event Date";
+
+            } else {
+
+                let today = new Date();
+                let event = new Date(date.value);
+
+                let difference = event - today;
+
+                if (difference < 0) {
+
+                    result.innerHTML = "Event Already Passed";
+
+                } else {
+
+                    let days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    let hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    let minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    let seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    result.innerHTML =
+                        "Remaining Days : " + days + "<br>" +
+                        "Remaining Hours : " + hours + "<br>" +
+                        "Remaining Minutes : " + minutes + "<br>" +
+                        "Remaining Seconds : " + seconds;
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

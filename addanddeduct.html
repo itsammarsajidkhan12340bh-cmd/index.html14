@@ -1,0 +1,30 @@
+
+    <h1 id="marks">50</h1>
+    <button id="add_marks">ADD MARKS</button>
+<button id="deduct_marks">DEDUCT MARKS</button>
+
+<hr>
+<center>
+<h1><a href="bulb.html">BULB ASSIGNMENT
+</a></h1>
+
+</center>
+
+</body>
+</html>
+<script>
+let markH1 = document.querySelector("#marks")
+let addBUTTON = document.querySelector("#add_marks")
+let deductBUTTON  = document.querySelector("#deduct_marks")
+
+let add_marks = () => {
+    markH1.innerHTML= +markH1.innerHTML+5
+}
+let deduct_marks= () => {
+    markH1.innerHTML -=5
+
+}
+addBUTTON.addEventListener("click" , add_marks)
+ deductBUTTON.addEventListener ("click" , deduct_marks)
+
+</script>

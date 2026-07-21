@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Countdown</title>
+</head>
+<body>
+
+<h2>Event Countdown</h2>
+
+<p>Today's Date</p>
+<input type="date" id="today">
+
+<p>Event Date</p>
+<input type="date" id="event">
+
+<p><button id="btn">Calculate Remaining Time</button></p>
+
+<p id="result"></p>
+
+<script>
+
+let today = document.querySelector("#today")
+let event = document.querySelector("#event")
+let btn = document.querySelector("#btn")
+let result = document.querySelector("#result")
+
+btn.addEventListener("click", calculate)
+
+function calculate() {
+
+    let todayDate = new Date(today.value)
+    let eventDate = new Date(event.value)
+
+    let difference = eventDate.getTime() - todayDate.getTime()
+
+    let seconds = difference / 1000
+    let minutes = seconds / 60
+    let hours = minutes / 60
+    let days = hours / 24
+    let months = days / 30
+    let years = days / 365
+
+    result.textContent =
+    "Milliseconds: " + difference +
+    " Seconds: " + seconds +
+    " Minutes: " + minutes +
+    " Hours: " + hours +
+    " Days: " + days +
+    " Months: " + months.toFixed(2) +
+    " Years: " + years.toFixed(2)
+
+}
+
+</script>
+
+</body>
+</html>

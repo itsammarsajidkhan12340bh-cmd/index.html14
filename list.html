@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #14171c;
+            --bg-grid: #1a1e25;
+            --panel: #1e222a;
+            --panel-2: #262b34;
+            --line: #333944;
+            --text: #f5f3ee;
+            --text-muted: #8b92a0;
+            --yellow: #f2c230;
+            --orange: #e8491d;
+            --radius: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0/24px 24px,
+                var(--bg);
+            color: var(--text);
+            font-family: 'Inter', system-ui, sans-serif;
+            padding: 40px 24px 80px;
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: clamp(28px, 5vw, 44px);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin: 0 0 4px;
+            max-width: 960px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 64px;
+            height: 4px;
+            background: var(--yellow);
+            margin-top: 12px;
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            max-width: 960px;
+            margin: 0 auto 32px;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .intake {
+            max-width: 960px;
+            margin: 0 auto 40px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intake::before {
+            content: "REGISTRATION";
+            position: absolute;
+            top: 14px;
+            right: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        .intake-fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .intake input {
+            flex: 1 1 200px;
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 12px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .intake input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .intake input:focus {
+            border-color: var(--yellow);
+            background: #2c313b;
+        }
+
+        #addCarBtn {
+            flex: 0 0 auto;
+            background: var(--yellow);
+            color: #1a1a1a;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 22px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+        }
+
+        #addCarBtn:hover {
+            background: #ffd24d;
+            box-shadow: 0 4px 16px rgba(242, 194, 48, 0.25);
+        }
+
+        #addCarBtn:active {
+            transform: translateY(1px);
+        }
+
+        #cars_list {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .car-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            width: 240px;
+            overflow: hidden;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .car-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--yellow);
+        }
+
+        .car-card .thumb-wrap {
+            width: 100%;
+            height: 150px;
+            background: #0e1014;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .car-card .info {
+            padding: 14px 16px 16px;
+        }
+
+        .car-card .name {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 17px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 10px;
+        }
+
+        .plate {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--panel-2);
+            border: 1px dashed var(--line);
+            border-radius: 4px;
+            padding: 5px 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--yellow);
+            text-transform: uppercase;
+        }
+
+        .plate .label {
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .empty-state {
+            max-width: 960px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 1px;
+            border: 1px dashed var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
+            text-align: center;
+        }
+
+        @media (max-width: 520px) {
+            .intake-fields {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            #addCarBtn {
+                width: 100%;
+            }
+
+            .car-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Garage Registry</h1>
+    <p class="subtitle">// track every car and its owner</p>
+
+    <div class="intake">
+        <div class="intake-fields">
+            <input type="text" placeholder="Car Name" id="car_name">
+            <input type="text" placeholder="Owner Name" id="owner_name">
+            <input type="url" placeholder="Thumbnail URL" id="car_img">
+            <button id="addCarBtn">Add Car</button>
+        </div>
+    </div>
+
+    <div id="cars_list"></div>
+
+    <script>
+        let cars_list = document.getElementById("cars_list")
+        let car_name = document.getElementById("car_name")
+        let owner_name = document.getElementById("owner_name")
+        let car_img = document.getElementById("car_img")
+        let add_car_btn = document.getElementById("addCarBtn")
+
+        let cars = [{
+            thumbnail: "data:image/jpeg;base64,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",
+            name: "vigo dala 2024", ownerName: "Ayan", color: "black"
+        },
+        {
+            name: "Yaris", ownerName: "ayan", color: "white",
+            thumbnail: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYMazaVA7912I-YuZb8BqQMX-2EZYX7V5Oy59g60VeCmI3W-QjWtJeuz8&s=10",
+        },
+        {
+            name: "Swift", ownerName: "ayan", color: "black",
+            thumbnail: "https://imgcdn.zigwheels.pk/large/gallery/color/13/111/suzuki-swift-color-811738.jpg"
+        },]
+
+        let renderCars = () => {
+            cars_list.innerHTML = ""
+
+            if (cars.length === 0) {
+                cars_list.innerHTML = `<div class="empty-state">No cars registered yet — add one above</div>`
+                return
+            }
+
+            cars.forEach((data) => {
+                let card = `<div class="car-card">
+                    <div class="thumb-wrap">
+                        <img src="${data.thumbnail}" alt="${data.name}" onerror="this.src='https://placehold.co/240x150/1e222a/8b92a0?text=No+Image'">
+                    </div>
+                    <div class="info">
+                        <h2 class="name">${data.name}</h2>
+                        <span class="plate"><span class="label">Owner</span>${data.ownerName}</span>
+                    </div>
+                </div>`
+                cars_list.innerHTML += card
+            })
+        }
+        renderCars()
+
+        let addCar = () => {
+            if (!car_name.value.trim() || !owner_name.value.trim()) return
+
+            let carObj = {
+                thumbnail: car_img.value || "https://placehold.co/240x150/1e222a/8b92a0?text=No+Image",
+                name: car_name.value,
+                ownerName: owner_name.value,
+                color: "red"
+            }
+            cars.push(carObj)
+            renderCars()
+
+            car_name.value = ""
+            owner_name.value = ""
+            car_img.value = ""
+            car_name.focus()
+        }
+        add_car_btn.addEventListener("click", addCar)
+    </script>
+</body>
+
+</html>

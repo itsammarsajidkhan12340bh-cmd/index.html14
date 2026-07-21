@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input placeholder="write number here" id="user_input"/>
+
+<button id="check">check value</button>
+<p id="para"></p>
+<div id="d"></div>
+
+
+</body>
+</html>
+<script>
+let user = document.querySelector("#user_input")
+let button= document.querySelector ("#check")
+let result=document.querySelector("#para")
+let div = document.querySelector("#d")
+
+
+let answer = () => {
+let useri=user_input.value
+if(useri % 2==0){
+
+div.innerHTML="even"
+}else{
+
+div.innerHTML="odd"
+}
+}
+
+button.addEventListener("click",answer)
+
+
+
+
+</script>

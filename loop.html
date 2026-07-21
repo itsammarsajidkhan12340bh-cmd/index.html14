@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    
+<input placeholder="write table number" id="notable"/>
+<input placeholder="write no times" id="notime"/>
+<button id="utton">check table</button>
+<div id="tabled"></div>
+
+
+</body>
+</html>
+
+<script>
+let tableoff = document.querySelector("#notable")
+let nooftime= document.querySelector("#notime")
+let tton= document.querySelector("#utton")
+let tablediv = document.querySelector("#tabled")
+
+let tableans = () =>{
+    
+let tableoffvalue=tableoff.value
+let nooftimevalue=nooftime.value
+tablediv.innerHTML=""
+for (x=1;x<=nooftimevalue;x++){
+ let p ="<p>"+ tableoffvalue + "x" + x + "=" + x * tableoffvalue +"</p>"
+   
+ 
+ tablediv.innerHTML+=p
+}
+
+
+}
+
+
+tton.addEventListener("click",tableans)
+
+</script>

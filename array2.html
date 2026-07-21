@@ -1,0 +1,17 @@
+<input type="text" class="food" placeholder="Enter Food">
+<button class="btn2">Remove Last</button>
+<p class="p2"></p>
+
+<script>
+
+let foods = ["Pizza","Burger","Fries","Biryani","Pasta","Karahi"];
+
+document.querySelector(".btn2").addEventListener("click",function(){
+
+foods.pop();
+
+document.querySelector(".p2").innerHTML = foods;
+
+});
+
+</script>

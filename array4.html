@@ -1,0 +1,19 @@
+<h2>Question 4</h2>
+
+<button class="btn4">Add HTML & CSS</button>
+
+<p class="p4"></p>
+
+<script>
+
+let languages = ["JavaScript","Python","Java","C++","PHP"];
+
+document.querySelector(".btn4").addEventListener("click", function(){
+
+    languages.unshift("HTML","CSS");
+
+    document.querySelector(".p4").innerHTML = languages;
+
+});
+
+</script>

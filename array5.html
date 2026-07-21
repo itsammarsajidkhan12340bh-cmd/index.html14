@@ -1,0 +1,21 @@
+<h2>Question 5</h2>
+
+<button class="btn5">Show Fruits</button>
+
+<p class="p5"></p>
+
+<script>
+
+let fruits = ["Apple","Banana","Orange","Mango","Grapes","Peach","Cherry","Guava"];
+
+document.querySelector(".btn5").addEventListener("click", function(){
+
+    let newFruits = fruits.slice(2,6);
+
+    document.querySelector(".p5").innerHTML =
+    "Original: " + fruits + "<br><br>" +
+    "Copied: " + newFruits;
+
+});
+
+</script>

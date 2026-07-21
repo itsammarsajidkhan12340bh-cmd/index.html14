@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Question 1</title>
+</head>
+<body>
+
+<h2>Question 1</h2>
+
+<input type="text" class="city1" placeholder="Enter City 1"><br><br>
+<input type="text" class="city2" placeholder="Enter City 2"><br><br>
+
+<button>Show Cities</button>
+
+<p></p>
+
+<script>
+
+let cities = ["Karachi","Lahore","Islamabad","Peshawar","Quetta"];
+
+let btn = document.querySelector("button");
+let p = document.querySelector("p");
+
+btn.addEventListener("click", function(){
+
+let c1 = document.querySelector(".city1").value;
+let c2 = document.querySelector(".city2").value;
+
+cities.push(c1);
+cities.push(c2);
+
+p.innerHTML = cities;
+
+});
+
+</script>
+
+</body>
+</html>

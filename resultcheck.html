@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input placeholder="your percentage" id="user"/>
+<button id="check">check result</button>
+<p id="result"></p>
+
+
+
+<script>
+
+
+
+    let userinput=document.querySelector("#user")
+let button=document.querySelector("#check")
+let resultpara = document.querySelector("#result")
+
+let checkresult = () =>{
+    
+    let user= userinput.value
+    if(userinput.value>=50 ){
+resultpara.innerHTML="pass"
+    }else{ userinput.value <= 50
+
+        resultpara.innerHTML="fail"
+
+    }
+
+}
+
+button.addEventListener("click",checkresult)
+
+
+
+
+</script>
+
+    
+</body>
+</html>

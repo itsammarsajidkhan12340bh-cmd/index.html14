@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input placeholder="Enter city" id="city_name"/>
+<button id="btn">Add city</button>
+
+<div id="d"></div>
+<p id="h1"></p>
+
+</body>
+</html>
+<script>
+let cityd = document.querySelector("#city_name")
+let btnd = document.querySelector("#btn")
+let divd=document.querySelector("#d")
+let h1=document.querySelector("#h1")
+    let city=["karachi","lahore","hyderabad"]
+
+let addcity = ()=>{
+    divd.innerHTML=""
+let city_name_value= cityd.value
+   
+
+    city.push("city_name_value")
+city.push("city_name_value")
+for(x=0;x<=city.length;x++)    
+   {
+divd.innerHTML+="<p>"+city[x]+ "</p>"
+   
+
+   }
+city_name_value=""   
+}
+btnd.addEventListener("click",addcity)
+
+
+
+
+
+
+</script>
